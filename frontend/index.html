@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notenverwaltungs-App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 Notenverwaltungs-App</h1>
+            <p class="subtitle">Verwalte deine Schulnoten ganz einfach</p>
+        </header>
+
+        <!-- Global Average -->
+        <section class="global-average">
+            <h2>Gesamtdurchschnitt</h2>
+            <div class="average-display">
+                <span id="globalAverage" class="average-value">-</span>
+                <span class="average-label">von <span id="globalCount">0</span> Noten</span>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Subjects Section -->
+            <section class="subjects-section">
+                <h2>Fächer</h2>
+                
+                <!-- Add Subject Form -->
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="subjectInput" 
+                        placeholder="Neues Fach eingeben..."
+                        class="input-field"
+                    >
+                    <button onclick="addSubject()" class="btn btn-primary">+ Fach hinzufügen</button>
+                </div>
+
+                <!-- Subjects List -->
+                <div id="subjectsList" class="subjects-list">
+                    <p class="empty-message">Keine Fächer vorhanden. Füge ein Fach hinzu!</p>
+                </div>
+            </section>
+
+            <!-- Grades Section -->
+            <section class="grades-section" id="gradesSection" style="display: none;">
+                <h2 id="gradesSectionTitle">Noten</h2>
+                
+                <!-- Subject Average -->
+                <div class="subject-info">
+                    <div class="info-item">
+                        <span class="label">Durchschnitt:</span>
+                        <span id="subjectAverage" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Noten:</span>
+                        <span id="gradeCount" class="value">0</span>
+                    </div>
+                    <button onclick="closeGradesList()" class="btn btn-secondary">← Zurück</button>
+                </div>
+
+                <!-- Add Grade Form -->
+                <div class="form-group">
+                    <input 
+                        type="number" 
+                        id="gradeValue" 
+                        placeholder="Notenwert (z.B. 2.5)"
+                        class="input-field"
+                        step="0.1"
+                        min="1"
+                        max="6"
+                    >
+                    <select id="gradeType" class="input-field">
+                        <option value="">-- Typ wählen --</option>
+                        <option value="Schularbeit">📝 Schularbeit (3x Gewicht)</option>
+                        <option value="Projekt">🎯 Projekt (2x Gewicht)</option>
+                        <option value="Test">✏️ Test (1x Gewicht)</option>
+                    </select>
+                    <input 
+                        type="date" 
+                        id="gradeDate" 
+                        class="input-field"
+                    >
+                    <button onclick="addGrade()" class="btn btn-primary">+ Note hinzufügen</button>
+                </div>
+
+                <!-- Grades Table -->
+                <div class="grades-table-container">
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Notenwert</th>
+                                <th>Typ</th>
+                                <th>Datum</th>
+                                <th>Aktion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gradesList">
+                            <tr class="empty-row">
+                                <td colspan="4" class="empty-message">Keine Noten vorhanden</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Notenverwaltungs-App | Built with ❤️ using FastAPI + Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Error Message Container -->
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
